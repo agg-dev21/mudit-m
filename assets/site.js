@@ -495,7 +495,7 @@ function renderCase(p) {
   /* every other project, starting with the next one in order */
   const others = PROJECTS.slice(i + 1).concat(PROJECTS.slice(0, i));
   const ch   = p.chapters || [];
-  const facts = [['Role', p.role], ['Year', p.year], ['Timeline', p.timeline],
+  const facts = [['Role', p.role], ['Team', p.team], ['Year', p.year], ['Timeline', p.timeline],
                  ['Tools', (p.tools || []).join(', ')], ['Materials', p.materials]].filter(r => r[1]);
   const glance = glanceOf(p);
   const hero = p.hero || p.cover;

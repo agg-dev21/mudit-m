@@ -19,6 +19,7 @@ const SITE = {
     { project: 'aerion-one',            img: ASSETS + 'aerion/a26-cover.jpg' },
     { project: 'electric-stove',        img: ASSETS + 'electric-stove-body-handle-s-01-8c9577cd6f.jpg' },
     { project: 'module-for-chair',      img: ASSETS + 'chair/chair-cover.jpg' },
+    { project: 'cogniva',               img: ASSETS + 'cogniva/robot.jpg' },
     { project: 'crown-lamp',            img: ASSETS + 'rhino/a5-crown-cover.jpg' },
     { project: 'washer-lamp',           img: ASSETS + 'lamp/lamp-cover.jpg' },
     { project: 'watch-table',           img: ASSETS + 'rhino/a6-watch-room-4.jpg' },
@@ -517,7 +518,59 @@ const PROJECTS = [
   reflection: 'This project was about the parts you don’t see. Getting a module to slide in, lock itself and release with one push meant thinking about tolerances, spring force and the order things move in. I learned that a mechanism only feels simple to the user when the inside has been worked out carefully.'
 },
 
-/* ============================ 05 — CROWN LAMP =========================== */
+/* ============================== 05 — COGNIVA ============================= */
+{
+  slug: 'cogniva',
+  name: 'Cogniva',
+  nameLine2: 'Companion Robot',
+  subtitle: 'A companion robot designed to reduce social isolation in senior living communities. 3rd place and a $2,000 scholarship at SCADstartUp.',
+  discipline: 'Product Design',
+  year: '2026',
+  role: 'Team of 4',
+  team: 'Anish, Aishwarya, Hridya and Mudit',
+  cover: IMG('cogniva/robot.jpg'),
+  win:   IMG('cogniva/robot.jpg'),
+  hero:  IMG('cogniva/robot.jpg'),
+
+  summary: 'A companion robot designed to reduce social isolation in senior living communities, made by a team of four. It placed 3rd at SCADstartUp 2026 and won a $2,000 honorary scholarship.',
+  glance: {
+    problem:  'Many people in nursing homes are lonely, and stretched staff have little time to help residents connect with each other.',
+    approach: 'A friendly robot that learns each resident’s interests, introduces residents who share them, and starts group activities.',
+    outcome:  'A robot design, its on-screen interactions, a mission statement, a poster and a pitch that placed 3rd at SCADstartUp.'
+  },
+
+  chapters: [
+    { title: 'The problem',
+      text: [
+        '1 in 4 seniors feel socially isolated, 1 in 3 experience loneliness, and 3 out of 4 nursing homes report staffing shortages.',
+        'Limited social interaction leads to emotional isolation, which harms mental and emotional well-being and leaves residents with a reduced sense of belonging and community.'
+      ],
+      media: [ { src: IMG('cogniva/pitch-inspiration.jpg'), cap: 'From the pitch: why it matters' } ] },
+    { title: 'Concept',
+      text: [
+        'Cogniva addresses chronic loneliness in nursing homes by turning social data into meaningful human connections: it identifies shared experiences, fosters peer interaction and enables group activities, so isolated residents become a connected community.',
+        'The goal:',
+        [ 'Create a social companion system for nursing homes', 'Reduce emotional isolation among residents', 'Foster meaningful peer interaction and daily engagement' ]
+      ],
+      media: [ [ { src: IMG('cogniva/mission.jpg'), cap: 'Mission statement' }, { src: IMG('cogniva/pitch-goal.jpg'), cap: 'The goal' } ] ] },
+    { title: 'Design',
+      text: [
+        'Cogniva works in three ways:',
+        [ 'Life Link: it takes the time to understand each resident’s memories, interests and experiences, so every interaction feels personal',
+          'Bridge Mode: it finds shared experiences between residents and gently introduces them, turning common memories into real conversations',
+          'Circle Connect: when residents gather, it starts group activities that spark interaction and shared engagement' ],
+        'A screen on its chest carries the conversation: it suggests a connection, offers to play music two residents both love, and backs off politely when someone says maybe later.'
+      ],
+      media: [ { src: IMG('cogniva/robot.jpg'), cap: 'Cogniva' },
+        [ { src: IMG('cogniva/robot-trio-dark.jpg'), cap: '' }, { src: IMG('cogniva/robot-trio-light.jpg'), cap: '' } ],
+        [ { src: IMG('cogniva/screens.jpg'), cap: 'On-screen interactions' }, { src: IMG('cogniva/robot-portrait.jpg'), cap: '' } ] ] },
+    { title: 'Pitch & result',
+      text: 'We pitched Cogniva at SCADstartUp 2026 and placed 3rd, winning a $2,000 honorary scholarship.',
+      media: [ [ { src: IMG('cogniva/poster.jpg'), cap: 'Poster' }, { src: IMG('cogniva/pitch-title.jpg'), cap: 'The pitch' } ] ] }
+  ]
+},
+
+/* ============================ 06 — CROWN LAMP =========================== */
 {
   slug: 'crown-lamp',
   name: 'Crown Lamp',
@@ -561,7 +614,7 @@ const PROJECTS = [
   reflection: 'The challenge was taking two decorative references, a royal crown and a chandelier, and turning them into one lamp that still makes sense as a light. Rendering it in gold, bronze and glass in KeyShot showed me how much materials and light change how an object feels.'
 },
 
-/* ========================== 06 — WASHER LAMP ============================ */
+/* ========================== 07 — WASHER LAMP ============================ */
 {
   slug: 'washer-lamp',
   name: 'Washer Lamp',
@@ -614,7 +667,7 @@ const PROJECTS = [
   reflection: 'Building this lamp by hand from steel washers and wire showed me how one cheap, mass-produced part can make texture, form and light patterns when it’s repeated. Making it physically taught me things a render can’t: weight, balance and how the light actually falls.'
 },
 
-/* =========================== 07 — WATCH TABLE =========================== */
+/* =========================== 08 — WATCH TABLE =========================== */
 {
   slug: 'watch-table',
   name: 'Watch Table',
@@ -674,7 +727,7 @@ const PROJECTS = [
   reflection: 'Designing a coffee table that looks like a wristwatch meant keeping a strong idea while still making a usable piece of furniture. Building the room around the table taught me how setting and context make a product the focus of a space.'
 },
 
-/* ========================== 08 — EAR CONTAINER ========================== */
+/* ========================== 09 — EAR CONTAINER ========================== */
 {
   slug: 'ear-container',
   name: 'Ear Container',
@@ -737,7 +790,7 @@ const PROJECTS = [
   reflection: 'Printing the parts helped me understand how a digital design translates into a physical object — and where its components connect and could be improved.'
 },
 
-/* ===================== 09 — KID'S DINING PLATE DESIGN ==================== */
+/* ===================== 10 — KID'S DINING PLATE DESIGN ==================== */
 {
   slug: 'spinner-plate',
   name: 'Kid\'s Dining Plate',
