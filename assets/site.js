@@ -181,8 +181,20 @@ function ringFrame(now) {
 
 /* ========================================================= WORK — STACK == */
 function buildStack() {
+  /* the featured projects are the big cards; the rest sit in More work below */
+  const BIG = PROJECTS.filter(p => p.featured);
+  const MORE = PROJECTS.filter(p => !p.featured);
   $('#work-count').textContent = `${pad(PROJECTS.length)} projects`;
-  $('#stack').innerHTML = PROJECTS.map((p, i) => {
+  $('#more').innerHTML = MORE.length ? `
+    <div class="wrap more-work-head"><p class="label">More work</p><span class="label">${pad(MORE.length)} projects</span></div>
+    <div class="wrap more-grid">${MORE.map(p => `
+      <a class="mw" href="#/${p.slug}" data-cursor="view">
+        <span class="mw-pic"><img src="${p.cover || p.win}" alt="${esc(p.name)}" loading="lazy"></span>
+        <span class="mw-meta"><span class="mw-t">${esc(p.name)}</span><span class="mw-d">${esc(p.discipline)} · ${esc(p.year)}</span></span>
+        <span class="mw-s">${esc(p.subtitle)}</span>
+      </a>`).join('')}
+    </div>` : '';
+  $('#stack').innerHTML = BIG.map((p, i) => {
     const src = p.win || p.cover;
     const contain = p.winFit === 'contain';
     const bg = contain && p.winBg && p.winBg !== 'blur' ? ` style="background:${p.winBg}"` : '';
@@ -198,14 +210,14 @@ function buildStack() {
       <a class="stack-inner${light ? ' light' : ''}" href="#/${p.slug}" data-cursor="view"${bg}>
         <div class="stack-photo${contain ? ' contain' : ''}${p.winM ? ' has-m' : ''}">${photo}${p.winM ? `<img class="m-pic" src="${p.winM}" alt="${esc(p.name)}" loading="lazy">` : ''}</div>
         <div class="stack-shade"></div>
-        <div class="stack-top"><span>${pad(i + 1)} / ${pad(PROJECTS.length)}</span><span>${p.models ? '<em class="chip-3d">3D</em>' : ''}${esc(p.discipline)} · ${esc(p.year)}</span></div>
+        <div class="stack-top"><span>${pad(i + 1)} / ${pad(BIG.length)}</span><span>${p.models ? '<em class="chip-3d">3D</em>' : ''}${esc(p.discipline)} · ${esc(p.year)}</span></div>
         <div class="stack-meta">
           <div><h2>${esc(p.name)}</h2><p>${esc(p.subtitle)}</p></div>
           <span class="stack-cta">View project →</span>
         </div>
       </a>
     </div>
-    ${i < PROJECTS.length - 1 ? '<div class="stack-gap"></div>' : '<div class="stack-tail"></div>'}`;
+    ${i < BIG.length - 1 ? '<div class="stack-gap"></div>' : '<div class="stack-tail"></div>'}`;
   }).join('');
 }
 
@@ -395,6 +407,7 @@ function buildMenu() {
 function buildAbout() {
   const A = SITE.about;
   $('#about-where').textContent = `${SITE.school} — ${SITE.location}`;
+  $('#about-bio').textContent = A.bio || '';
   $('#about-say').innerHTML = esc(A.statement).replace(/→/g, '<span class="say-arrow" aria-hidden="true">→</span>');
 
   /* the four steps: hover or focus one to open it; the first starts open */

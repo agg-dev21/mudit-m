@@ -10,24 +10,20 @@ const SITE = {
   name:      'Mudit Manocha',
   initials:  'MM',
   role:      'Industrial Design Student',
-  tagline:   'Designing with curiosity',
+  tagline:   'Industrial designer focused on assistive and everyday products',
 
   /* The revolving ring of photos in the opening screen.
      Each card links to its project; the front card shows the project name. */
-  carousel: [
-    { project: 'electric-stove',        img: ASSETS + 'electric-stove-body-handle-s-01-28ab8b2915.jpg' },
+  carousel: [   /* one photo per project, in the order they appear below */
     { project: 'cochlear-fit-enhancer', img: ASSETS + 'cochlear-implant-fit-enhance-03-6847091a4a.jpg' },
-    { project: 'washer-lamp',           img: ASSETS + 'lamp/lamp-cover.jpg' },
-    { project: 'module-for-chair',      img: ASSETS + 'chair/chair-cover.jpg' },
-    { project: 'electric-stove',        img: ASSETS + 'electric-stove-body-handle-s-01-df7c04f617.jpg' },
-    { project: 'cochlear-fit-enhancer', img: ASSETS + 'cochlear-implant-fit-enhance-03-de20e24b41.jpg' },
     { project: 'aerion-one',            img: ASSETS + 'aerion/a26-cover.jpg' },
-    { project: 'spinner-plate',         img: ASSETS + 'plate/plate-47.jpg' },
     { project: 'electric-stove',        img: ASSETS + 'electric-stove-body-handle-s-01-8c9577cd6f.jpg' },
-    { project: 'cochlear-fit-enhancer', img: ASSETS + 'cochlear-implant-fit-enhance-03-b00acc719b.jpg' },
+    { project: 'module-for-chair',      img: ASSETS + 'chair/chair-cover.jpg' },
     { project: 'crown-lamp',            img: ASSETS + 'rhino/a5-crown-cover.jpg' },
+    { project: 'washer-lamp',           img: ASSETS + 'lamp/lamp-cover.jpg' },
     { project: 'watch-table',           img: ASSETS + 'rhino/a6-watch-room-4.jpg' },
-    { project: 'ear-container',         img: ASSETS + 'rhino/a7-printed-open.jpg' }
+    { project: 'ear-container',         img: ASSETS + 'rhino/a7-printed-open.jpg' },
+    { project: 'spinner-plate',         img: ASSETS + 'plate/plate-47.jpg' }
   ],
   status: 'Available for internships',
   location:  'Savannah, GA',
@@ -43,6 +39,7 @@ const SITE = {
      taken from the resume. The title block uses school, location, status,
      degree and resume from the fields above. */
   about: {
+    bio: 'I’m Mudit, an Industrial Design student at SCAD in Savannah. I got into design by noticing small things in daily life that don’t work well, starting with my own cochlear implant and glasses. I like products people use every day and touch with their hands, and I work from pencil sketches to Rhino, KeyShot and real models. I’m currently looking for internships.',
     statement: 'Draw → Model → Render → Make',
     degree: 'BFA Industrial Design, expected 2029',
     steps: [
@@ -177,9 +174,196 @@ const IMG = f => ASSETS + f;
 
 const PROJECTS = [
 
-/* ========================= 01 — ELECTRIC STOVE ========================== */
+/* ======================== 01 — COCHLEAR IMPLANT ========================= */
+{
+  slug: 'cochlear-fit-enhancer',
+  featured: true,   // a big card on the home page; the rest go in More work
+  name: 'Cochlear Implant',
+  nameLine2: 'Fit Enhancer',
+  subtitle: 'An assistive accessory for stabilizing cochlear implants with spectacles — designed from my own daily experience with fit and pressure issues.',
+  discipline: 'Assistive Design',
+  year: '2025',
+  role: 'Industrial Designer',
+  tools: ['Sketching', 'CAD', 'Material Research'],
+  materials: 'Silicone, TPE',
+  cover: IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'),
+  win:   IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'), winPos: 'center 35%',
+  hero:  IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'),
+  models: [ { label: 'Clip', src: ASSETS + 'models/cochlear.glb?x=layers' } ],
+
+  summary: 'An assistive accessory for cochlear implant users who also wear glasses, designed from my own daily experience with fit and pressure issues.',
+  glance: {
+    problem:  'Glasses and a cochlear implant sound processor compete for the same small space behind the ear. Adjusting the glasses disturbs the processor, and the overlap adds pressure and bulk.',
+    approach: 'A compact clip that connects the sound processor directly to the arm of the glasses, so the two sit together as one stable unit.',
+    outcome:  'A four-part mechanism — outer case, guides, hook and torsion spring — modelled in CAD, specified in silicone and TPE, and shown in four colourways.'
+  },
+
+  chapters: [
+    { title: 'Why I made this',
+      text: 'I wear a cochlear implant and glasses every day. The processor and the glasses arm sit in the same small space behind my ear. Every time I put on, take off or adjust my glasses, the processor shifts or falls off, and the two pressing together gets uncomfortable over a full day. I wanted something small that fixes the two together, so I don’t have to think about it.' },
+
+    { title: 'The problem',
+      text: [
+        'Glasses and a cochlear implant sound processor occupy the same small area behind the ear, creating a conflict between the two. Putting on, removing, or adjusting the glasses can disturb the processor, while overlapping components can create unwanted pressure and bulk.',
+        'The goal was to create a compact mechanism that connects the sound processor directly to the glasses, keeping it stable and properly positioned without compromising comfort or everyday usability.'
+      ],
+      media: [
+        { src: IMG('cochlear-implant-fit-enhance-03-1eeb9c9bb5.jpg'), cap: 'Where the glasses and the sound processor meet' }
+      ] },
+
+    { title: 'Ideation',
+      text: 'I sketched different ways to join the processor to the glasses: hooks that wrap around the arm, clips that slide on, and mounts that sit behind the ear. I picked a clip on the glasses arm because it holds the processor in one fixed place, so moving the glasses moves both together instead of knocking the processor off.',
+      media: [
+        [ { src: IMG('cochlear-implant-fit-enhance-03-c106688831.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-d276b0bd79.jpg'), cap: '' } ],
+        [ { src: IMG('cochlear-implant-fit-enhance-03-6bef938772.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-873e8dc290.jpg'), cap: '' } ],
+        [ { src: IMG('cochlear-implant-fit-enhance-03-8fd0bb118f.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-26a1b22398.jpg'), cap: '' } ],
+        [ { src: IMG('cochlear-implant-fit-enhance-03-6858667964.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-b7f59bd2fc.jpg'), cap: 'Narrowing toward a clip on the glasses arm' } ]
+      ] },
+
+    { title: 'The mechanism',
+      text: 'The clip is made of four parts: an outer case for structure, top and bottom guides that hold the hook in place, a C-shaped hook that holds the sound processor, and a torsion spring that keeps the mechanism locked.',
+      media: [
+        [ { src: IMG('cochlear-implant-fit-enhance-03-7d2d07427a.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-41b24c8106.jpg'), cap: 'CAD model' } ],
+        { src: IMG('cochlear-implant-fit-enhance-03-908039b32e.jpg'), cap: 'Views of the clip' },
+        { src: IMG('cochlear-drawing.jpg'), cap: 'Technical drawing' },
+        { src: IMG('cochlear-implant-fit-enhance-03-8f5a774a74.jpg'), cap: 'Exploded view' },
+        [ { src: IMG('cochlear-implant-fit-enhance-03-ac63746166.jpg'), cap: 'Outer case' },
+          { src: IMG('cochlear-implant-fit-enhance-03-cbec3d154a.jpg'), cap: 'Top & bottom guide' } ],
+        [ { src: IMG('cochlear-implant-fit-enhance-03-921622014d.jpg'), cap: 'Hook' },
+          { src: IMG('cochlear-implant-fit-enhance-03-31afd34b4c.jpg'), cap: 'Torsion spring' } ]
+      ] },
+
+    { title: 'Using it',
+      text: 'The sequence of attaching the sound processor to the glasses — the clip holds it in place so the two can be worn and adjusted together.',
+      media: [
+        { src: IMG('cochlear-implant-fit-enhance-03-b6d913d0ae.jpg'), cap: 'Process of using it' }
+      ] },
+
+    { title: 'Materials & colour',
+      text: [
+        'Hook in flexible silicone / TPE. Contact areas in soft silicone for skin comfort.',
+        'Four colorways explored for different user preferences.'
+      ],
+      media: [
+        { src: IMG('cochlear-implant-fit-enhance-03-79305efdfe.jpg'), cap: 'Silicone and TPE' },
+        [ { src: IMG('cochlear-implant-fit-enhance-03-b00acc719b.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-b1f1c7552b.jpg'), cap: 'Colourways' } ]
+      ] },
+
+    { title: 'Final design',
+      text: 'The resolved clip, worn with glasses and a cochlear implant sound processor.',
+      media: [
+        [ { src: IMG('cochlear-implant-fit-enhance-03-6847091a4a.jpg'), cap: '' },
+          { src: IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'), cap: 'Worn' } ],
+        { src: IMG('cochlear-implant-fit-enhance-03-de20e24b41.jpg'), cap: 'Final render' }
+      ] }
+  ],
+
+  reflection: 'Designing for my own problem made me realise that small, everyday frustrations are worth solving. The hardest part wasn’t the look. It was making a clip strong enough to hold the processor but soft enough to wear all day. Next time I would test with other people who wear implants and glasses, to see whether their fit problems match mine.'
+},
+
+/* ========================== 02 — AERION ONE ============================= */
+{
+  slug: 'aerion-one',
+  featured: true,   // a big card on the home page; the rest go in More work
+  name: 'Aerion One',
+  nameLine2: 'Air Purifier',
+  subtitle: 'A compact desk and bedside air purifier: a 2024 concept, redesigned in 2026 in Rhino and KeyShot.',
+  discipline: 'Product Design',
+  year: '2024 – 2026',
+  role: 'Industrial Designer',
+  tools: ['Sketching', 'SketchUp', 'Rhino 8', 'KeyShot', 'Premiere Pro'],
+  materials: 'Olive metal, copper, smoked acrylic',
+  cover: IMG('aerion/a26-cover.jpg'),
+  win:   IMG('aerion/a26-card.jpg'), winPos: 'center',   // rendered for the card from his Rhino file, assembled and exploded
+  winM:  IMG('phone/aerion-one.jpg'),   // tall version for phones
+  hero:  IMG('aerion/a26-cover.jpg'),
+  models: [ { label: 'Aerion One', src: ASSETS + 'models/aerion-one.glb?v=2&x=tower' } ],   // from his 2026 Rhino file (assignment 9)
+
+  /* Part one follows his Adobe Portfolio page (/aerion-one, 2024) in its order.
+     Part two is the 2026 redesign: Rhino 8 Assignment 9, from his process book
+     and his portfolio spread (the poster). */
+  summary: 'A compact system that blends air cooling and purified airflow in one minimal form. First designed in 2024, then rebuilt in 2026 in Rhino and KeyShot as a three-tier unit that cleans and dries the air of a small room, with the filter and water tanks in easy reach.',
+  glance: {
+    problem:  'A small room needs clean, dry air from something that fits on a desk, and the filter and water tanks have to be easy to reach.',
+    approach: 'A vertical appliance in three layers: an airflow head, a middle module and a filtration base. Sketched and modelled in 2024, then rebuilt part by part in Rhino in 2026.',
+    outcome:  'A Rhino model of every part, KeyShot materials, an exploded-view animation of about 1,000 frames, and a portfolio poster.'
+  },
+
+  chapters: [
+    { title: 'The product',
+      text: [
+        'Aerion One is a compact air purifier for a desk or a bedside, about 158 mm tall. I first designed it in 2024 and rebuilt it in 2026 in Rhino and KeyShot as a three-tier unit that cleans and dries the air of a small room, with the filter and the water tanks in easy reach.',
+        'From the top down: an air outlet with a copper-blade fan and a control head, a ventilation module holding a pleated round filter, and a main body with twin clear water tanks behind a smoked door that swings open.'
+      ],
+      media: [
+        { src: IMG('aerion/a26-hero.jpg'), cap: 'On the desk' },
+        [ { src: IMG('aerion/a26-inuse.jpg'), cap: 'The door swings open and the tank slides out' }, { src: IMG('aerion/a26-fan.jpg'), cap: 'The copper-blade fan pushes clean, dry air out of the top' } ]
+      ] },
+
+    { title: 'Modelling in Rhino',
+      text: [
+        'I built every component separately and assembled them into a modular product: the upper air outlet, the central ventilation module, and the lower main body with the filter compartment.',
+        'I refined the overall shape, added ventilation details, display controls and other functional elements, and checked the model in the Perspective, Front, Right and Top views to review its proportions and structure.'
+      ],
+      media: [
+        { src: IMG('aerion/a26-rhino-views.jpg'), cap: 'Rhino: top, perspective, front and right' },
+        [ { src: IMG('aerion/a26-grill.jpg'), cap: 'Grill study for the air intake' }, { src: IMG('aerion/a26-head.jpg'), cap: 'Rounded head shell around the fan' } ]
+      ],
+      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/09-aerion-one.3dm' } ] },
+
+    { title: 'Design evolution',
+      text: 'From a Rhino blockout of three tiers as simple volumes, to a first render with a radial intake and a tank window, to the final KeyShot render in olive metal, copper and a smoked door.',
+      media: [
+        [ { src: IMG('aerion/a26-v1.jpg'), cap: 'V1: Rhino blockout' }, { src: IMG('aerion/a26-first-render.jpg'), cap: 'V2: first render' }, { src: IMG('aerion/a26-final.jpg'), cap: 'Final: KeyShot' } ]
+      ] },
+
+    { title: 'Every part',
+      text: [
+        'Inside, from the top down:',
+        [ 'Fan: polished copper blades, black hub', 'Control head & collar: display + up / down / power', 'Filter: 60-fin pleated round filter',
+          'Filter holder: seal ring + seat', 'Drip tray: copper cooling plate, aluminum heatsink', 'Main PCB: power + fan control',
+          'Tank: twin clear tanks, copper pull tabs', 'Door & hinge: smoked acrylic, outside hinges', 'Base: rubber feet, rocker switch, rear cord' ]
+      ],
+      media: [ { src: IMG('aerion/a26-exploded.jpg'), cap: 'Every part, top to bottom' } ] },
+
+    { title: 'KeyShot and the animation',
+      text: [
+        'In KeyShot I developed the materials and colours, then used the animation timeline to make an exploded view of the parts separating from the body. It was about 1,000 frames, took around 12 hours to render, and runs 2 minutes 20 seconds.',
+        'I edited it in Premiere Pro, adding music from Pixabay and labels that name each component of the purifier.'
+      ],
+      media: [
+        [ { src: IMG('aerion/a26-keyshot-materials.jpg'), cap: 'Materials in KeyShot' }, { src: IMG('aerion/a26-keyshot-timeline.jpg'), cap: 'The animation timeline' } ],
+        [ { src: IMG('aerion/a26-premiere.jpg'), cap: 'Editing in Premiere Pro' }, { src: IMG('aerion/a26-premiere-timeline.jpg'), cap: 'The final sequence' } ]
+      ],
+      files: [ { label: 'KeyShot package', type: 'BIP', href: 'assets/rhino-files/09-aerion-one.bip' } ] },
+
+    { title: 'Where it started (2024)',
+      text: [
+        'The first Aerion One answered a gap: coolers are bulky, loud and unappealing indoors, and air purifiers give clean air but no thermal comfort. It combined cooling and purified airflow in one cylindrical form for a bedroom, study table or office, with a direction-controlled vent like a car AC.',
+        'It had three layers: an airflow head with the motor, a middle cooling cartridge, and a filtration base with a HEPA and carbon filter. Sketched by hand, modelled, and rendered in a bamboo-finished body with translucent blue cooling panels.'
+      ],
+      media: [
+        [ { src: IMG('aerion/a24-01.jpg'), cap: 'The 2024 concept' }, { src: IMG('aerion/a24-17.jpg'), cap: 'Final concept direction' }, { src: IMG('aerion/a24-20.jpg'), cap: 'Exploded: head, cartridge, base' } ]
+      ] },
+
+    { title: 'The poster',
+      text: 'The redesign on one portfolio spread: the product on the desk, concept development, design evolution, every part, and the purifier in use.',
+      media: [ { src: IMG('aerion/a26-poster.jpg'), cap: 'Portfolio spread' } ],
+      files: [ { label: 'Portfolio spread', type: 'PDF', href: 'assets/rhino-files/09-aerion-one-poster.pdf' } ] }
+  ],
+  reflection: 'This project helped me explore how cooling and purification can combine into one compact system. I learned how modular layering improves function, and how small design details like vent angle and intake size dramatically affect airflow performance. This workflow improved my CAD skills, detailing, and final product presentation.'
+},
+
+/* ========================= 03 — ELECTRIC STOVE ========================== */
 {
   slug: 'electric-stove',
+  featured: true,   // a big card on the home page; the rest go in More work
   name: 'Electric Stove',
   nameLine2: 'Body & Handle System',
   subtitle: 'Form development, ergonomic grip exploration, and product architecture for a compact electric stove.',
@@ -263,101 +447,13 @@ const PROJECTS = [
       ] }
   ],
 
-  reflection: 'Good product design is never only about how something looks. Proportion, weight, material and comfort have to work together until the object simply feels right.'
+  reflection: 'Working out the stove on paper first taught me how much the outline and the handle decide how an object is used. Small changes to the grip changed how safe and easy it felt to move. I learned to design the parts you touch first, then build the rest of the product around them.'
 },
 
-/* ======================== 02 — COCHLEAR IMPLANT ========================= */
-{
-  slug: 'cochlear-fit-enhancer',
-  name: 'Cochlear Implant',
-  nameLine2: 'Fit Enhancer',
-  subtitle: 'An assistive accessory for stabilizing cochlear implants with spectacles — designed from my own daily experience with fit and pressure issues.',
-  discipline: 'Assistive Design',
-  year: '2025',
-  role: 'Industrial Designer',
-  tools: ['Sketching', 'CAD', 'Material Research'],
-  materials: 'Silicone, TPE',
-  cover: IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'),
-  win:   IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'), winPos: 'center 35%',
-  hero:  IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'),
-  models: [ { label: 'Clip', src: ASSETS + 'models/cochlear.glb?x=layers' } ],
-
-  summary: 'An assistive accessory for cochlear implant users who also wear glasses, designed from my own daily experience with fit and pressure issues.',
-  glance: {
-    problem:  'Glasses and a behind-the-ear hearing aid compete for the same small space. Adjusting the glasses disturbs the aid, and the overlap adds pressure and bulk.',
-    approach: 'A compact clip that connects the hearing aid directly to the arm of the glasses, so the two sit together as one stable unit.',
-    outcome:  'A four-part mechanism — outer case, guides, hook and torsion spring — modelled in CAD, specified in silicone and TPE, and shown in four colourways.'
-  },
-
-  chapters: [
-    { title: 'The problem',
-      text: [
-        'Glasses and behind-the-ear hearing aids often occupy the same small area behind the ear, creating a conflict between the two. Putting on, removing, or adjusting the glasses can disturb the hearing aid, while overlapping components can create unwanted pressure and bulk.',
-        'The goal was to create a compact mechanism that connects the hearing aid directly to the glasses, keeping it stable and properly positioned without compromising comfort or everyday usability.'
-      ],
-      media: [
-        { src: IMG('cochlear-implant-fit-enhance-03-1eeb9c9bb5.jpg'), cap: 'Where the glasses and the hearing aid meet' }
-      ] },
-
-    { title: 'Ideation',
-      text: 'Early exploration moved fast and wide — sketching a broad range of hook geometries, retention methods and mounting points before narrowing toward the strongest direction.',
-      media: [
-        [ { src: IMG('cochlear-implant-fit-enhance-03-c106688831.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-d276b0bd79.jpg'), cap: '' } ],
-        [ { src: IMG('cochlear-implant-fit-enhance-03-6bef938772.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-873e8dc290.jpg'), cap: '' } ],
-        [ { src: IMG('cochlear-implant-fit-enhance-03-8fd0bb118f.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-26a1b22398.jpg'), cap: '' } ],
-        [ { src: IMG('cochlear-implant-fit-enhance-03-6858667964.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-b7f59bd2fc.jpg'), cap: 'Narrowing toward a clip on the glasses arm' } ]
-      ] },
-
-    { title: 'The mechanism',
-      text: 'The clip is made of four parts: an outer case for structure, top and bottom guides that hold the hook in place, a C-shaped hook that holds the hearing aid, and a torsion spring that keeps the mechanism locked.',
-      media: [
-        [ { src: IMG('cochlear-implant-fit-enhance-03-7d2d07427a.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-41b24c8106.jpg'), cap: 'CAD model' } ],
-        { src: IMG('cochlear-implant-fit-enhance-03-908039b32e.jpg'), cap: 'Views of the clip' },
-        { src: IMG('cochlear-drawing.jpg'), cap: 'Technical drawing' },
-        { src: IMG('cochlear-implant-fit-enhance-03-8f5a774a74.jpg'), cap: 'Exploded view' },
-        [ { src: IMG('cochlear-implant-fit-enhance-03-ac63746166.jpg'), cap: 'Outer case' },
-          { src: IMG('cochlear-implant-fit-enhance-03-cbec3d154a.jpg'), cap: 'Top & bottom guide' } ],
-        [ { src: IMG('cochlear-implant-fit-enhance-03-921622014d.jpg'), cap: 'Hook' },
-          { src: IMG('cochlear-implant-fit-enhance-03-31afd34b4c.jpg'), cap: 'Torsion spring' } ]
-      ] },
-
-    { title: 'Using it',
-      text: 'The sequence of attaching the hearing aid to the glasses — the clip holds it in place so the two can be worn and adjusted together.',
-      media: [
-        { src: IMG('cochlear-implant-fit-enhance-03-b6d913d0ae.jpg'), cap: 'Process of using it' }
-      ] },
-
-    { title: 'Materials & colour',
-      text: [
-        'Hook in flexible silicone / TPE. Contact areas in soft silicone for skin comfort.',
-        'Four colorways explored for different user preferences.'
-      ],
-      media: [
-        { src: IMG('cochlear-implant-fit-enhance-03-79305efdfe.jpg'), cap: 'Silicone and TPE' },
-        [ { src: IMG('cochlear-implant-fit-enhance-03-b00acc719b.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-b1f1c7552b.jpg'), cap: 'Colourways' } ]
-      ] },
-
-    { title: 'Final design',
-      text: 'The resolved clip, worn with glasses and a behind-the-ear hearing aid.',
-      media: [
-        [ { src: IMG('cochlear-implant-fit-enhance-03-6847091a4a.jpg'), cap: '' },
-          { src: IMG('cochlear-implant-fit-enhance-03-b945f64a88.jpg'), cap: 'Worn' } ],
-        { src: IMG('cochlear-implant-fit-enhance-03-de20e24b41.jpg'), cap: 'Final render' }
-      ] }
-  ],
-
-  reflection: 'This project reinforced that great product design is never only about how something looks — it is about proportion, weight, material and human comfort working together until the object simply feels right.'
-},
-
-/* ===================== 03 — HEADREST MECHANISM ========================= */
+/* ===================== 04 — HEADREST MECHANISM ========================= */
 {
   slug: 'module-for-chair',
+  featured: true,   // a big card on the home page; the rest go in More work
   name: 'Headrest Mechanism',
   nameLine2: 'Release & Lock Concept',
   subtitle: 'A concept for the internal workings of a swappable headrest — a module that slides in, locks itself, and releases with a push.',
@@ -418,10 +514,54 @@ const PROJECTS = [
       media: [ { src: IMG('chair/chair-15.jpg'), cap: 'Printed mechanisms' } ] }
   ],
 
-  reflection: 'This module helped me understand that designing a chair is not only about aesthetics, it is about proportions, weight distribution, and human comfort. I learned how small adjustments in angles or dimensions can completely change user experience. Working through sketching, model making, and material testing strengthened my ability to move from an abstract idea to a functional design. This project improved my visual communication, decision-making, and confidence in presenting my design process.'
+  reflection: 'This project was about the parts you don’t see. Getting a module to slide in, lock itself and release with one push meant thinking about tolerances, spring force and the order things move in. I learned that a mechanism only feels simple to the user when the inside has been worked out carefully.'
 },
 
-/* ========================== 04 — WASHER LAMP ============================ */
+/* ============================ 05 — CROWN LAMP =========================== */
+{
+  slug: 'crown-lamp',
+  name: 'Crown Lamp',
+  nameLine2: 'Royal Chandelier Light',
+  subtitle: 'A decorative lighting fixture drawn from a royal crown and a chandelier, modelled in Rhino and rendered in gold, bronze and glass.',
+  discipline: 'Lighting',
+  year: '2026',
+  role: 'Student Designer',
+  tools: ['Rhino 8', 'KeyShot'],
+  materials: 'Gold metal, bronze, glass crystal',
+  cover: IMG('rhino/a5-crown-cover.jpg'),
+  win:   IMG('rhino/a5-crown-lamp-render.jpg'), winPos: 'center 45%',
+  winM:  IMG('phone/crown-lamp.jpg'),   // tall version for phones
+  hero:  IMG('rhino/a5-crown-cover.jpg'),
+  models: [ { label: 'Crown Lamp', src: ASSETS + 'models/crown-lamp.glb?v=7&x=tiers' } ],
+
+  summary: 'A decorative lighting fixture inspired by a royal crown and a chandelier — a circular crown body on a twisted stem, hung with crystal drops and set on a round base.',
+  glance: {
+    problem:  'Make a product that is rendered, not just modelled: one where metal, glass and light carry as much of the design as the shape does.',
+    approach: 'Build every part in Rhino — crown body, twisted support, crystals, ornament, base — then give each one its own material and light it in KeyShot.',
+    outcome:  'A Rhino model of the full fixture and a studio render in gold, bronze and glass, with reflections and shadows set to show off each material.'
+  },
+
+  chapters: [
+    { title: 'Modelling in Rhino',
+      text: 'The main structure and every detail was built in Rhino: the circular crown-shaped body, the twisted central support, the hanging crystal-like pieces, the decorative patterns and the circular base. The aim was to combine curved forms, geometric shapes and ornament so the fixture feels elegant and luxurious.',
+      media: [
+        { src: IMG('rhino/a5-crown-model-views.jpg'), cap: 'Rhino — top, perspective, front and right' },
+        { src: IMG('rhino/a5-crown-model.jpg'), cap: 'The model in perspective' }
+      ],
+      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/05-crown-lamp.3dm' } ] },
+
+    { title: 'Materials & light in KeyShot',
+      text: 'The model went into KeyShot, where I applied gold metal, bronze accents and transparent glass-like materials, then adjusted the lighting, reflections, shadows and studio background so every material and detail reads clearly.',
+      media: [
+        { src: IMG('rhino/a5-crown-lamp-render.jpg'), cap: 'Final KeyShot render — gold, bronze and glass' }
+      ],
+      files: [ { label: 'KeyShot package', type: 'BIP', href: 'assets/rhino-files/05-crown-lamp.bip' } ] }
+  ],
+
+  reflection: 'The challenge was taking two decorative references, a royal crown and a chandelier, and turning them into one lamp that still makes sense as a light. Rendering it in gold, bronze and glass in KeyShot showed me how much materials and light change how an object feels.'
+},
+
+/* ========================== 06 — WASHER LAMP ============================ */
 {
   slug: 'washer-lamp',
   name: 'Washer Lamp',
@@ -469,131 +609,135 @@ const PROJECTS = [
         [ { src: IMG('lamp/lamp-15.jpg'), cap: '' }, { src: IMG('lamp/lamp-16.jpg'), cap: '' } ],
         { src: IMG('lamp/lamp-17.jpg'), cap: '' }
       ] }
-  ]
+  ],
+
+  reflection: 'Building this lamp by hand from steel washers and wire showed me how one cheap, mass-produced part can make texture, form and light patterns when it’s repeated. Making it physically taught me things a render can’t: weight, balance and how the light actually falls.'
 },
 
-/* ========================== 05 — AERION ONE ============================= */
+/* =========================== 07 — WATCH TABLE =========================== */
 {
-  slug: 'aerion-one',
-  name: 'Aerion One',
-  nameLine2: 'Air Purifier',
-  subtitle: 'A compact desk and bedside air purifier: a 2024 concept, redesigned in 2026 in Rhino and KeyShot.',
-  discipline: 'Product Design',
-  year: '2024 – 2026',
-  role: 'Industrial Designer',
-  tools: ['Sketching', 'SketchUp', 'Rhino 8', 'KeyShot', 'Premiere Pro'],
-  materials: 'Olive metal, copper, smoked acrylic',
-  cover: IMG('aerion/a26-cover.jpg'),
-  win:   IMG('aerion/a26-card.jpg'), winPos: 'center',   // rendered for the card from his Rhino file, assembled and exploded
-  winM:  IMG('phone/aerion-one.jpg'),   // tall version for phones
-  hero:  IMG('aerion/a26-cover.jpg'),
-  models: [ { label: 'Aerion One', src: ASSETS + 'models/aerion-one.glb?v=2&x=tower' } ],   // from his 2026 Rhino file (assignment 9)
+  slug: 'watch-table',
+  name: 'Watch Table',
+  nameLine2: 'A Coffee Table in Context',
+  subtitle: 'A coffee table designed to look like a wristwatch, and a room built so that the table is its hero.',
+  discipline: 'Furniture',
+  year: '2026',
+  role: 'Student Designer',
+  tools: ['Rhino 8', 'KeyShot'],
+  cover: IMG('rhino/a6-watch-room-4.jpg'),
+  win:   IMG('rhino/a6-watch-room-4.jpg'), winPos: 'center 70%',
+  hero:  IMG('rhino/a6-watch-room-4.jpg'),
+  models: [ { label: 'The table', src: ASSETS + 'models/watch-table.glb?v=7&x=layers' },
+            { label: 'The room',  src: ASSETS + 'models/watch-table-room.glb?v=7&x=layers' } ],
+  scenes: [
+    { k: 'The product', model: 0, yaw: -.55, tilt: .42,
+      text: 'A coffee table made to look like a luxury watch — a round dial with hands and subdials, a knurled bezel, a glass crystal, lugs and a bracelet that runs out across the floor.' },
+    { k: 'Inside the table', model: 0, yaw: .55, tilt: .5, apart: true,
+      text: 'Taken apart: the crystal, dial and hands, and the layers of gears and movement that sit beneath them.' },
+    { k: 'The environment', model: 1, yaw: .7, tilt: .22,
+      text: 'The room built around it — marble floor and round rug, curved sofas, curtains, a wood-panelled wall with shelving, and a ring light overhead.' },
+    { k: 'The outcome', model: 0, yaw: -.2, tilt: .3,
+      text: 'A product and its setting designed together, rendered from several cameras that keep the table at the centre.' }
+  ],
 
-  /* Part one follows his Adobe Portfolio page (/aerion-one, 2024) in its order.
-     Part two is the 2026 redesign: Rhino 8 Assignment 9, from his process book
-     and his portfolio spread (the poster). */
-  summary: 'A compact system that blends air cooling and purified airflow in one minimal form. First designed in 2024, then rebuilt in 2026 in Rhino and KeyShot as a three-tier unit that cleans and dries the air of a small room, with the filter and water tanks in easy reach.',
+  summary: 'A coffee table designed to look like a wristwatch — and a luxurious room built around it so the table, not the decor, is what the eye lands on.',
   glance: {
-    problem:  'Coolers are bulky, loud and unappealing indoors; air purifiers give clean air but no thermal comfort. Nothing gives both in a size for a bedside or a desk.',
-    approach: 'A vertical appliance in three layers: an airflow head, a middle module and a filtration base. Sketched and modelled in 2024, then rebuilt part by part in Rhino in 2026.',
-    outcome:  'A Rhino model of every part, KeyShot materials, an exploded-view animation of about 1,000 frames, and a portfolio poster.'
+    problem:  'The brief was to make a product, then make an environment where that product is the hero — so the room has to support the object instead of competing with it.',
+    approach: 'A coffee table drawn from a watch — dial, bezel, gears, bracelet — modelled in Rhino, with sofas, curtains, wood panelling and a ring light arranged around it.',
+    outcome:  'A Rhino model of the table and its room, and KeyShot renders from different cameras, from a wide view of the room to a close look at the table.'
   },
 
   chapters: [
-    { title: 'About this model (2024)',
-      text: 'AERION ONE is a compact smart cooling system that blends air cooling + purified airflow in one minimal cylindrical form. The design focuses on directional cooling airflow, clean aesthetics, and modular internal components.',
-      media: [ { src: IMG('aerion/a24-01.jpg'), cap: 'Aerion One, 2024' } ] },
-    { title: 'Why this product?',
-      text: 'Traditional coolers are bulky, loud, and visually unappealing indoors. Air purifiers, on the other hand, offer clean air but no thermal comfort. AERION ONE bridges this gap by offering cool air + purified air in a compact form.',
-      media: [ { src: IMG('aerion/a24-02.jpg'), cap: 'Coolers and purifiers on the market' } ] },
-    { title: 'Research & insights',
-      text: [
-        'What users need:',
-        [ 'Cool airflow without excess humidity', 'Compact size for bedrooms, study tables, and offices',
-          'A direction-controlled outlet similar to car AC', 'Aesthetic product suitable for modern interiors' ]
-      ],
-      media: [ { src: IMG('aerion/a24-03.jpg'), cap: '' } ] },
-    { title: 'Inspiration moodboard',
-      media: [ [ { src: IMG('aerion/a24-04.jpg'), cap: '' }, { src: IMG('aerion/a24-05.jpg'), cap: '' } ],
-        [ { src: IMG('aerion/a24-06.jpg'), cap: '' }, { src: IMG('aerion/a24-07.jpg'), cap: '' }, { src: IMG('aerion/a24-08.jpg'), cap: '' } ],
-        { src: IMG('aerion/a24-09.jpg'), cap: '' } ] },
-    { title: 'Technical insights',
-      text: 'Understanding the cooling + purification process.',
-      media: [ [ { src: IMG('aerion/a24-10.jpg'), cap: '' }, { src: IMG('aerion/a24-11.jpg'), cap: '' } ],
-        { src: IMG('aerion/a24-12.jpg'), cap: '' } ] },
-    { title: 'Ideation',
-      text: 'Initial exploration focused on creating a vertical appliance that feels premium but functional. I experimented with airflow channels, filter placement, and a rotating top vent.',
-      media: [ [ { src: IMG('aerion/a24-14.jpg'), cap: '' }, { src: IMG('aerion/a24-15.jpg'), cap: '' } ] ] },
-    { title: 'Final concept direction',
-      media: [ [ { src: IMG('aerion/a24-16.jpg'), cap: '' }, { src: IMG('aerion/a24-17.jpg'), cap: '' } ],
-        [ { src: IMG('aerion/a24-18.jpg'), cap: '' }, { src: IMG('aerion/a24-19.jpg'), cap: '' } ] ] },
-    { title: 'Exploded view',
-      text: [
-        'The model is divided into three layers, each with a clear function:',
-        'Top airflow head', [ 'Contains the main motor', 'Responsible for directional airflow' ],
-        'Middle cooling cartridge', [ 'Houses water-evaporation or cooling material', 'Circular holes bring air inside' ],
-        'Bottom filtration base', [ 'Multi-layer filter (HEPA + carbon)', 'Large intake channels' ]
-      ],
-      media: [ [ { src: IMG('aerion/a24-20.jpg'), cap: '' }, { src: IMG('aerion/a24-21.jpg'), cap: '' }, { src: IMG('aerion/a24-22.jpg'), cap: '' } ],
-        [ { src: IMG('aerion/a24-23.jpg'), cap: '' }, { src: IMG('aerion/a24-24.jpg'), cap: '' } ],
-        [ { src: IMG('aerion/a24-25.jpg'), cap: '' }, { src: IMG('aerion/a24-26.jpg'), cap: '' }, { src: IMG('aerion/a24-27.jpg'), cap: '' } ] ] },
-    { title: 'How it works',
-      text: [
-        'Airflow system:',
-        [ '1. Air enters from all sides through vertical channels', '2. Air gets filtered using HEPA + activated carbon',
-          '3. Air is cooled via the middle module (evaporation/cooling gel)', '4. Motor pushes the cool, clean air through the curved top vent' ],
-        'This replicates the feel of a car AC vent, delivering targeted airflow.'
+    { title: 'The product: a table that is a watch',
+      text: 'The product is a coffee table that reads as a luxury watch: a round dial with hands, subdials and minute markers, a bezel with a knurled edge, a glass crystal, lugs, and a bracelet that stretches across the rug. Under the dial, the Rhino model carries a layered movement of gears.',
+      media: [
+        { src: IMG('rhino/a6-table-closeup.jpg'), cap: 'The table, seen from above' }
       ] },
-    { title: 'Materials & finish (2024)',
-      text: [ 'Body: bamboo finished polymer (warm, sustainable look)', 'Cooling panels: translucent blue polymer', 'Top vent: ABS plastic with matte texture' ],
-      media: [ [ { src: IMG('aerion/a24-28.jpg'), cap: 'Bamboo finish' }, { src: IMG('aerion/a24-29.jpg'), cap: 'Matte ABS' }, { src: IMG('aerion/a24-30.jpg'), cap: 'Translucent blue polymer' } ] ] },
-    { title: 'Final renders (2024)',
-      media: [ [ { src: IMG('aerion/a24-31.jpg'), cap: '' }, { src: IMG('aerion/a24-33.jpg'), cap: '' } ],
-        [ { src: IMG('aerion/a24-32.jpg'), cap: '' }, { src: IMG('aerion/a24-34.jpg'), cap: '' } ] ] },
 
-    { title: 'The redesign: modelling in Rhino (2026)',
-      text: [
-        'In 2026 I rebuilt Aerion One in Rhino for my Rhino 8 class. I developed the design by creating individual components and assembling them into a modular product. It has three main sections: the upper air outlet, the central ventilation module, and the lower main body containing the filter compartment.',
-        'I refined the overall shape, added ventilation details, display controls and other functional elements, and checked the model in the Perspective, Front, Right and Top views to review its proportions and overall structure.'
+    { title: 'The environment: a room that serves the hero',
+      text: 'Around the table I modelled the space: a marble floor and a round rug, curved sofas with cushions, curtains, a wood-panelled wall with shelving and a screen, windows onto the city, and a layered ring light overhead. Everything is arranged to lead the eye to the table.',
+      media: [
+        { src: IMG('rhino/a6-room-model-views.jpg'), cap: 'Rhino — top, perspective, front and right' },
+        { src: IMG('rhino/a6-room-model-perspective.jpg'), cap: 'The scene in perspective' }
       ],
-      media: [ { src: IMG('aerion/a26-rhino-views.jpg'), cap: 'Rhino: top, perspective, front and right' },
-        [ { src: IMG('aerion/a26-rhino4.jpg'), cap: 'Form checked in four views' }, { src: IMG('aerion/a26-grill.jpg'), cap: 'Grill study for the air intake' }, { src: IMG('aerion/a26-head.jpg'), cap: 'Rounded head shell around the fan' } ] ],
-      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/09-aerion-one.3dm' } ] },
-    { title: 'Design evolution',
-      text: 'From a Rhino blockout of three tiers as simple volumes, to a first render with a radial intake and a tank window, to the final KeyShot render in olive metal, copper and a smoked door.',
-      media: [ [ { src: IMG('aerion/a26-v1.jpg'), cap: 'V1: Rhino blockout' }, { src: IMG('aerion/a26-first-render.jpg'), cap: 'V2: first render' }, { src: IMG('aerion/a26-final.jpg'), cap: 'Final: KeyShot' } ],
-        { src: IMG('aerion/aerion-one-01.jpg'), cap: 'An earlier KeyShot render' } ] },
-    { title: 'Every part',
-      text: [
-        'The final unit is about 158 mm tall and sits on a desk. Inside, from the top down:',
-        [ 'Fan: polished copper blades, black hub', 'Control head & collar: display + up / down / power', 'Filter: 60-fin pleated round filter',
-          'Filter holder: seal ring + seat', 'Drip tray: copper cooling plate, aluminum heatsink', 'Main PCB: power + fan control',
-          'Tank: twin clear tanks, copper pull tabs', 'Door & hinge: smoked acrylic, outside hinges', 'Base: rubber feet, rocker switch, rear cord' ],
-        'The door swings open and the tank slides out; the copper-blade fan pushes clean, dry air out of the top.'
-      ],
-      media: [ { src: IMG('aerion/a26-exploded.jpg'), cap: 'Every part, top to bottom' },
-        [ { src: IMG('aerion/a26-inuse.jpg'), cap: 'In use: the door swings open, the tank slides out' }, { src: IMG('aerion/a26-fan.jpg'), cap: 'Copper-blade fan' } ] ] },
-    { title: 'KeyShot: materials and animation',
-      text: [
-        'After completing the Rhino model, I imported it into KeyShot to develop the materials, colours and overall appearance of the product, experimenting with different finishes to create a consistent visual identity.',
-        'I then used the KeyShot animation timeline to create an exploded-view animation, showing the individual components separating from the main body. The final animation was about 1,000 frames, took around 12 hours to render, and runs about 2 minutes 20 seconds.'
-      ],
-      media: [ [ { src: IMG('aerion/a26-keyshot-materials.jpg'), cap: 'Materials in KeyShot' }, { src: IMG('aerion/a26-keyshot-timeline.jpg'), cap: 'The animation timeline' } ],
-        { src: IMG('aerion/a26-frames.jpg'), cap: 'The rendered frames' } ],
-      files: [ { label: 'KeyShot package', type: 'BIP', href: 'assets/rhino-files/09-aerion-one.bip' } ] },
-    { title: 'Video editing',
-      text: 'I edited the rendered animation in Adobe Premiere Pro: background music from Pixabay, labels that identify and explain each component of the purifier, and small edits to improve the flow of the presentation.',
-      media: [ [ { src: IMG('aerion/a26-premiere.jpg'), cap: 'Editing in Premiere Pro' }, { src: IMG('aerion/a26-premiere-timeline.jpg'), cap: 'The final sequence' } ] ] },
-    { title: 'The poster',
-      text: 'The project on one portfolio spread: the product on the desk, concept development, design evolution, every part, and the purifier in use.',
-      media: [ { src: IMG('aerion/a26-poster.jpg'), cap: 'Portfolio spread' } ],
-      files: [ { label: 'Portfolio spread', type: 'PDF', href: 'assets/rhino-files/09-aerion-one-poster.pdf' } ] }
+      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/06-watch-table.3dm' } ] },
+
+    { title: 'Light, material, camera',
+      text: 'In KeyShot I applied materials, textures and lighting to make the space feel realistic and luxurious, then moved the camera between the whole room and a close look at the table, so it reads as the hero from every angle.',
+      media: [
+        { src: IMG('rhino/a6-watch-room-4.jpg'), cap: 'The room, with the table at its centre' },
+        { src: IMG('rhino/a6-watch-room-2.jpg'), cap: 'A wider view' },
+        { src: IMG('rhino/a6-watch-room-3.jpg'), cap: 'Ceiling light, wall and table' }
+      ] }
   ],
 
-  reflection: 'This project helped me explore how cooling and purification can combine into one compact system. I learned how modular layering improves function, and how small design details like vent angle and intake size dramatically affect airflow performance. This workflow improved my CAD skills, detailing, and final product presentation.'
+  reflection: 'Designing a coffee table that looks like a wristwatch meant keeping a strong idea while still making a usable piece of furniture. Building the room around the table taught me how setting and context make a product the focus of a space.'
 },
 
-/* ===================== 06 — KID'S DINING PLATE DESIGN ==================== */
+/* ========================== 08 — EAR CONTAINER ========================== */
+{
+  slug: 'ear-container',
+  name: 'Ear Container',
+  nameLine2: 'Digital Fabrication',
+  subtitle: 'A small screw-top container shaped after the human ear — modelled in Rhino, 3D printed, flatbed printed and rendered.',
+  discipline: 'Product Design',
+  year: '2026',
+  role: 'Student Designer',
+  tools: ['Rhino 8', '3D Printing', 'Flatbed Printing', 'KeyShot'],
+  materials: 'Matte black print, wood-effect flatbed print',
+  cover: IMG('rhino/a7-printed-open.jpg'),
+  win:   IMG('rhino/a7-printed-open.jpg'), winFit: 'contain', winBg: '#ffffff',
+  hero:  IMG('rhino/a7-printed-open.jpg'),
+  models: [ { label: 'Ear container', src: ASSETS + 'models/ear-container.glb?v=7&x=column' } ],
+
+  summary: 'A compact, rounded container whose lid follows the curves of the human ear, closed with a threaded screw — taken from a Rhino model all the way to a printed object in the hand.',
+  glance: {
+    problem:  'Digital fabrication is only real once the file becomes an object — so the design had to fit together, print and hold up in the hand.',
+    approach: 'Model the body, lid, spiral detail and threaded screw as separate parts in Rhino, print them in 3D, and make the top detail on a flatbed printer.',
+    outcome:  'A finished container, about 3.04 × 2.00 × 2.15 in, in matte black with a wood-effect top, plus lifestyle renders for scale.'
+  },
+
+  chapters: [
+    { title: 'Rhino modelling',
+      text: 'I began with an ear-inspired shape as the foundation: a compact, rounded body with a detailed top that follows the structure of the ear. The main body, top lid, raised spiral details and threaded screw were modelled separately, and I refined proportions, edges and surface detail until the object looked clean and cohesive. It measures about 3.04 × 2.00 × 2.15 inches.',
+      media: [
+        { src: IMG('rhino/a7-rhino-model.jpg'), cap: 'The Rhino model' },
+        { src: IMG('rhino/a7-rhino-views.jpg'), cap: 'Top, perspective, front and right' },
+        { src: IMG('rhino/a7-orthographics.jpg'), cap: 'Orthographic drawings with dimensions' }
+      ],
+      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/07-ear-container.3dm' } ] },
+
+    { title: '3D printing',
+      text: 'The separate components were prepared for 3D printing. The body and lid had to fit together while keeping the overall shape and proportions. Printing let me test structure, surface detail and assembly, see how the parts connect, and spot where adjustments would improve the product.',
+      media: [
+        [ { src: IMG('rhino/a7-print-lid.jpg'), cap: 'Printed lid' },
+          { src: IMG('rhino/a7-print-body.jpg'), cap: 'Printed body with dividers' } ],
+        { src: IMG('rhino/a7-print-thread.jpg'), cap: 'The threaded closure' }
+      ],
+      files: [ { label: 'Print file', type: '3MF', href: 'assets/rhino-files/07-ear-container.3mf' },
+               { label: 'Container', type: 'STL', href: 'assets/rhino-files/07-container.stl' },
+               { label: 'Lid', type: 'STL', href: 'assets/rhino-files/07-lid.stl' },
+               { label: 'Bolt', type: 'STL', href: 'assets/rhino-files/07-bolt.stl' } ] },
+
+    { title: 'Flatbed printing',
+      text: 'The decorative top elements were prepared as flat artwork for flatbed printing, in a wood-inspired finish that contrasts with the black exterior and gives the design a more premium feel. The printed detail follows the curved ear pattern on the lid.',
+      media: [
+        { src: IMG('rhino/a7-flatbed-wood.jpg'), cap: 'Wood-effect top details, printed flat' }
+      ] },
+
+    { title: 'Rendering & final presentation',
+      text: 'For the final renders I explored material and colour combinations: a matte black body for a clean, minimal look, and the wood-effect detail on top for warmth. A lifestyle render on a coffee table, beside everyday objects, shows its scale and how it could live in a real room.',
+      media: [
+        { src: IMG('rhino/a7-printed-open.jpg'), cap: 'The finished container, open' },
+        { src: IMG('rhino/a7-printed-closed.jpg'), cap: 'Closed' },
+        { src: IMG('rhino/a7-lifestyle-render.jpg'), cap: 'Lifestyle render on a coffee table' }
+      ] }
+  ],
+
+  reflection: 'Printing the parts helped me understand how a digital design translates into a physical object — and where its components connect and could be improved.'
+},
+
+/* ===================== 09 — KID'S DINING PLATE DESIGN ==================== */
 {
   slug: 'spinner-plate',
   name: 'Kid\'s Dining Plate',
@@ -710,169 +854,6 @@ const PROJECTS = [
   ],
 
   reflection: 'This project strengthened my understanding of human-centered design, ergonomics, child safety, and material selection. I learned the value of prototyping, user testing, iteration, and balancing function with playfulness. Future improvements could include using softer materials for better sensory experience, refining the roller mechanism, and testing new color themes for different age groups.'
-},
-
-/* ============================ 07 — CROWN LAMP =========================== */
-{
-  slug: 'crown-lamp',
-  name: 'Crown Lamp',
-  nameLine2: 'Royal Chandelier Light',
-  subtitle: 'A decorative lighting fixture drawn from a royal crown and a chandelier, modelled in Rhino and rendered in gold, bronze and glass.',
-  discipline: 'Lighting',
-  year: '2026',
-  role: 'Student Designer',
-  tools: ['Rhino 8', 'KeyShot'],
-  materials: 'Gold metal, bronze, glass crystal',
-  cover: IMG('rhino/a5-crown-cover.jpg'),
-  win:   IMG('rhino/a5-crown-lamp-render.jpg'), winPos: 'center 45%',
-  winM:  IMG('phone/crown-lamp.jpg'),   // tall version for phones
-  hero:  IMG('rhino/a5-crown-cover.jpg'),
-  models: [ { label: 'Crown Lamp', src: ASSETS + 'models/crown-lamp.glb?v=7&x=tiers' } ],
-
-  summary: 'A decorative lighting fixture inspired by a royal crown and a chandelier — a circular crown body on a twisted stem, hung with crystal drops and set on a round base.',
-  glance: {
-    problem:  'Make a product that is rendered, not just modelled: one where metal, glass and light carry as much of the design as the shape does.',
-    approach: 'Build every part in Rhino — crown body, twisted support, crystals, ornament, base — then give each one its own material and light it in KeyShot.',
-    outcome:  'A Rhino model of the full fixture and a studio render in gold, bronze and glass, with reflections and shadows set to show off each material.'
-  },
-
-  chapters: [
-    { title: 'Modelling in Rhino',
-      text: 'The main structure and every detail was built in Rhino: the circular crown-shaped body, the twisted central support, the hanging crystal-like pieces, the decorative patterns and the circular base. The aim was to combine curved forms, geometric shapes and ornament so the fixture feels elegant and luxurious.',
-      media: [
-        { src: IMG('rhino/a5-crown-model-views.jpg'), cap: 'Rhino — top, perspective, front and right' },
-        { src: IMG('rhino/a5-crown-model.jpg'), cap: 'The model in perspective' }
-      ],
-      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/05-crown-lamp.3dm' } ] },
-
-    { title: 'Materials & light in KeyShot',
-      text: 'The model went into KeyShot, where I applied gold metal, bronze accents and transparent glass-like materials, then adjusted the lighting, reflections, shadows and studio background so every material and detail reads clearly.',
-      media: [
-        { src: IMG('rhino/a5-crown-lamp-render.jpg'), cap: 'Final KeyShot render — gold, bronze and glass' }
-      ],
-      files: [ { label: 'KeyShot package', type: 'BIP', href: 'assets/rhino-files/05-crown-lamp.bip' } ] }
-  ]
-},
-
-/* =========================== 08 — WATCH TABLE =========================== */
-{
-  slug: 'watch-table',
-  name: 'Watch Table',
-  nameLine2: 'A Coffee Table in Context',
-  subtitle: 'A coffee table designed to look like a wristwatch, and a room built so that the table is its hero.',
-  discipline: 'Furniture',
-  year: '2026',
-  role: 'Student Designer',
-  tools: ['Rhino 8', 'KeyShot'],
-  cover: IMG('rhino/a6-watch-room-4.jpg'),
-  win:   IMG('rhino/a6-watch-room-4.jpg'), winPos: 'center 70%',
-  hero:  IMG('rhino/a6-watch-room-4.jpg'),
-  models: [ { label: 'The table', src: ASSETS + 'models/watch-table.glb?v=7&x=layers' },
-            { label: 'The room',  src: ASSETS + 'models/watch-table-room.glb?v=7&x=layers' } ],
-  scenes: [
-    { k: 'The product', model: 0, yaw: -.55, tilt: .42,
-      text: 'A coffee table made to look like a luxury watch — a round dial with hands and subdials, a knurled bezel, a glass crystal, lugs and a bracelet that runs out across the floor.' },
-    { k: 'Inside the table', model: 0, yaw: .55, tilt: .5, apart: true,
-      text: 'Taken apart: the crystal, dial and hands, and the layers of gears and movement that sit beneath them.' },
-    { k: 'The environment', model: 1, yaw: .7, tilt: .22,
-      text: 'The room built around it — marble floor and round rug, curved sofas, curtains, a wood-panelled wall with shelving, and a ring light overhead.' },
-    { k: 'The outcome', model: 0, yaw: -.2, tilt: .3,
-      text: 'A product and its setting designed together, rendered from several cameras that keep the table at the centre.' }
-  ],
-
-  summary: 'A coffee table designed to look like a wristwatch — and a luxurious room built around it so the table, not the decor, is what the eye lands on.',
-  glance: {
-    problem:  'The brief was to make a product, then make an environment where that product is the hero — so the room has to support the object instead of competing with it.',
-    approach: 'A coffee table drawn from a watch — dial, bezel, gears, bracelet — modelled in Rhino, with sofas, curtains, wood panelling and a ring light arranged around it.',
-    outcome:  'A Rhino model of the table and its room, and KeyShot renders from different cameras, from a wide view of the room to a close look at the table.'
-  },
-
-  chapters: [
-    { title: 'The product: a table that is a watch',
-      text: 'The product is a coffee table that reads as a luxury watch: a round dial with hands, subdials and minute markers, a bezel with a knurled edge, a glass crystal, lugs, and a bracelet that stretches across the rug. Under the dial, the Rhino model carries a layered movement of gears.',
-      media: [
-        { src: IMG('rhino/a6-table-closeup.jpg'), cap: 'The table, seen from above' }
-      ] },
-
-    { title: 'The environment: a room that serves the hero',
-      text: 'Around the table I modelled the space: a marble floor and a round rug, curved sofas with cushions, curtains, a wood-panelled wall with shelving and a screen, windows onto the city, and a layered ring light overhead. Everything is arranged to lead the eye to the table.',
-      media: [
-        { src: IMG('rhino/a6-room-model-views.jpg'), cap: 'Rhino — top, perspective, front and right' },
-        { src: IMG('rhino/a6-room-model-perspective.jpg'), cap: 'The scene in perspective' }
-      ],
-      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/06-watch-table.3dm' } ] },
-
-    { title: 'Light, material, camera',
-      text: 'In KeyShot I applied materials, textures and lighting to make the space feel realistic and luxurious, then moved the camera between the whole room and a close look at the table, so it reads as the hero from every angle.',
-      media: [
-        { src: IMG('rhino/a6-watch-room-4.jpg'), cap: 'The room, with the table at its centre' },
-        { src: IMG('rhino/a6-watch-room-2.jpg'), cap: 'A wider view' },
-        { src: IMG('rhino/a6-watch-room-3.jpg'), cap: 'Ceiling light, wall and table' }
-      ] }
-  ]
-},
-
-/* ========================== 09 — EAR CONTAINER ========================== */
-{
-  slug: 'ear-container',
-  name: 'Ear Container',
-  nameLine2: 'Digital Fabrication',
-  subtitle: 'A small screw-top container shaped after the human ear — modelled in Rhino, 3D printed, flatbed printed and rendered.',
-  discipline: 'Product Design',
-  year: '2026',
-  role: 'Student Designer',
-  tools: ['Rhino 8', '3D Printing', 'Flatbed Printing', 'KeyShot'],
-  materials: 'Matte black print, wood-effect flatbed print',
-  cover: IMG('rhino/a7-printed-open.jpg'),
-  win:   IMG('rhino/a7-printed-open.jpg'), winFit: 'contain', winBg: '#ffffff',
-  hero:  IMG('rhino/a7-printed-open.jpg'),
-  models: [ { label: 'Ear container', src: ASSETS + 'models/ear-container.glb?v=7&x=column' } ],
-
-  summary: 'A compact, rounded container whose lid follows the curves of the human ear, closed with a threaded screw — taken from a Rhino model all the way to a printed object in the hand.',
-  glance: {
-    problem:  'Digital fabrication is only real once the file becomes an object — so the design had to fit together, print and hold up in the hand.',
-    approach: 'Model the body, lid, spiral detail and threaded screw as separate parts in Rhino, print them in 3D, and make the top detail on a flatbed printer.',
-    outcome:  'A finished container, about 3.04 × 2.00 × 2.15 in, in matte black with a wood-effect top, plus lifestyle renders for scale.'
-  },
-
-  chapters: [
-    { title: 'Rhino modelling',
-      text: 'I began with an ear-inspired shape as the foundation: a compact, rounded body with a detailed top that follows the structure of the ear. The main body, top lid, raised spiral details and threaded screw were modelled separately, and I refined proportions, edges and surface detail until the object looked clean and cohesive. It measures about 3.04 × 2.00 × 2.15 inches.',
-      media: [
-        { src: IMG('rhino/a7-rhino-model.jpg'), cap: 'The Rhino model' },
-        { src: IMG('rhino/a7-rhino-views.jpg'), cap: 'Top, perspective, front and right' },
-        { src: IMG('rhino/a7-orthographics.jpg'), cap: 'Orthographic drawings with dimensions' }
-      ],
-      files: [ { label: 'Rhino file', type: '3DM', href: 'assets/rhino-files/07-ear-container.3dm' } ] },
-
-    { title: '3D printing',
-      text: 'The separate components were prepared for 3D printing. The body and lid had to fit together while keeping the overall shape and proportions. Printing let me test structure, surface detail and assembly, see how the parts connect, and spot where adjustments would improve the product.',
-      media: [
-        [ { src: IMG('rhino/a7-print-lid.jpg'), cap: 'Printed lid' },
-          { src: IMG('rhino/a7-print-body.jpg'), cap: 'Printed body with dividers' } ],
-        { src: IMG('rhino/a7-print-thread.jpg'), cap: 'The threaded closure' }
-      ],
-      files: [ { label: 'Print file', type: '3MF', href: 'assets/rhino-files/07-ear-container.3mf' },
-               { label: 'Container', type: 'STL', href: 'assets/rhino-files/07-container.stl' },
-               { label: 'Lid', type: 'STL', href: 'assets/rhino-files/07-lid.stl' },
-               { label: 'Bolt', type: 'STL', href: 'assets/rhino-files/07-bolt.stl' } ] },
-
-    { title: 'Flatbed printing',
-      text: 'The decorative top elements were prepared as flat artwork for flatbed printing, in a wood-inspired finish that contrasts with the black exterior and gives the design a more premium feel. The printed detail follows the curved ear pattern on the lid.',
-      media: [
-        { src: IMG('rhino/a7-flatbed-wood.jpg'), cap: 'Wood-effect top details, printed flat' }
-      ] },
-
-    { title: 'Rendering & final presentation',
-      text: 'For the final renders I explored material and colour combinations: a matte black body for a clean, minimal look, and the wood-effect detail on top for warmth. A lifestyle render on a coffee table, beside everyday objects, shows its scale and how it could live in a real room.',
-      media: [
-        { src: IMG('rhino/a7-printed-open.jpg'), cap: 'The finished container, open' },
-        { src: IMG('rhino/a7-printed-closed.jpg'), cap: 'Closed' },
-        { src: IMG('rhino/a7-lifestyle-render.jpg'), cap: 'Lifestyle render on a coffee table' }
-      ] }
-  ],
-
-  reflection: 'Printing the parts helped me understand how a digital design translates into a physical object — and where its components connect and could be improved.'
 }
 
 ];
