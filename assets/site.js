@@ -622,15 +622,18 @@ ${p.models ? `
       <blockquote>${esc(p.reflection)}</blockquote>
     </section>` : ''}
 
-    ${others.length ? `
-    <a class="cs-next" href="#/${others[0].slug}" data-cursor="view" data-label="Next">
-      <span class="cs-next-img"><img src="${others[0].win || others[0].cover}" alt="" loading="lazy"></span>
+    ${others.length ? (n => `
+    <a class="cs-next rv" href="#/${n.slug}" data-cursor="view" data-label="Next">
       <span class="wrap cs-next-in">
-        <span class="label">Next project · ${pad(PROJECTS.indexOf(others[0]) + 1)} / ${pad(PROJECTS.length)}</span>
-        <span class="cs-next-t">${esc(others[0].name)}${others[0].nameLine2 ? `<em>${esc(others[0].nameLine2)}</em>` : ''}</span>
-        <span class="label">View project →</span>
+        <span class="cs-next-txt">
+          <span class="label">Next project</span>
+          <span class="cs-next-t">${esc(n.name)}${n.nameLine2 ? `<em>${esc(n.nameLine2)}</em>` : ''}</span>
+          <span class="cs-next-s">${esc(n.subtitle)}</span>
+          <span class="cs-next-go">View project <i aria-hidden="true">→</i></span>
+        </span>
+        <span class="cs-next-pic"><img class="cs-next-blur" src="${n.cover || n.win}" alt="" loading="lazy"><img class="cs-next-img" src="${n.cover || n.win}" alt="${esc(n.name)}" loading="lazy"></span>
       </span>
-    </a>` : ''}
+    </a>`)(others[0]) : ''}
 
     <section class="cs-more">
       <div class="wrap">
