@@ -1283,3 +1283,6 @@ html.has-cur,html.has-cur *{cursor:none!important}
   text-wrap:pretty;
 }
 .about-bio:empty{display:none}
+.foot-credit{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:3px;transition:color .3s var(--ease),text-decoration-color .3s var(--ease)}
+.foot-credit:hover{color:var(--signal);text-decoration-color:var(--signal)}
+.foot-credit:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}

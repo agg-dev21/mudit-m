@@ -453,7 +453,7 @@ function buildContact() {
   io.observe($('#me'));
 
   $('#foot-l').textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
-  $('#foot-r').textContent = 'Designed with curiosity';
+  $('#foot-r').innerHTML = 'Site design and build by <a class="foot-credit" href="https://anishg-portfolio.vercel.app/" target="_blank" rel="noopener">Anish Goel</a>';
 
   /* click copies the address; the cursor confirms */
   $('#mail').addEventListener('click', async () => {
