@@ -189,7 +189,7 @@ function buildStack() {
     <div class="wrap more-work-head"><p class="label">More work</p><span class="label">${pad(MORE.length)} projects</span></div>
     <div class="wrap more-grid">${MORE.map(p => `
       <a class="mw" href="#/${p.slug}" data-cursor="view">
-        <span class="mw-pic"><img src="${p.cover || p.win}" alt="${esc(p.name)}" loading="lazy"></span>
+        <span class="mw-pic"><img class="mw-blur" src="${p.cover || p.win}" alt="" loading="lazy"><img class="mw-img" src="${p.cover || p.win}" alt="${esc(p.name)}" loading="lazy"></span>
         <span class="mw-meta"><span class="mw-t">${esc(p.name)}</span><span class="mw-d">${esc(p.discipline)} · ${esc(p.year)}</span></span>
         <span class="mw-s">${esc(p.subtitle)}</span>
       </a>`).join('')}
