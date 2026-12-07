@@ -339,6 +339,7 @@ const PROJECTS = [
         'I edited it in Premiere Pro, adding music from Pixabay and labels that name each component of the purifier.'
       ],
       media: [
+        { video: ASSETS + 'aerion/aerion-one-render.mp4', poster: ASSETS + 'aerion/aerion-one-render-poster.jpg', cap: 'The KeyShot render' },
         [ { src: IMG('aerion/a26-keyshot-materials.jpg'), cap: 'Materials in KeyShot' }, { src: IMG('aerion/a26-keyshot-timeline.jpg'), cap: 'The animation timeline' } ],
         [ { src: IMG('aerion/a26-premiere.jpg'), cap: 'Editing in Premiere Pro' }, { src: IMG('aerion/a26-premiere-timeline.jpg'), cap: 'The final sequence' } ]
       ],

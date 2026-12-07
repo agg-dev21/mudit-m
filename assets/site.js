@@ -474,6 +474,10 @@ function buildContact() {
    The bar at the top always says which chapter you are in. */
 
 function fig(m) {
+  if (m && m.video) return `<figure class="m m-video">
+    <video controls playsinline preload="none" poster="${m.poster || ''}" src="${m.video}"></video>
+    ${m.cap ? `<figcaption>${esc(m.cap)}</figcaption>` : ''}
+  </figure>`;
   if (!m || !m.src) return '';
   return `<figure class="m">
     <img src="${m.src}" alt="${esc(m.cap || '')}" loading="lazy" data-cursor="zoom">
